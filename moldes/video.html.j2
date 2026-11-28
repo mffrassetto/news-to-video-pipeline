@@ -1,0 +1,80 @@
+{#- Vídeo de notícia: seis telas (capa, fato, contexto, impacto, o que fazer, chamada).
+    Consome: um Roteiro (variável r) e a lista de durações (variável duracoes).
+    Expõe seis <section class="cena" data-duracao>, lidas por captura.mjs. -#}
+{% extends "_pagina.html.j2" %}
+{% from "_rodape.html.j2" import rodape %}
+{% block titulo %}{{ r.capa_titulo }}{% endblock %}
+{% block corpo %}
+<section class="cena" data-duracao="{{ duracoes[0] }}">
+  <p class="rotulo">{{ r.rotulo }}</p>
+  <h1 class="titulo">{{ r.capa_titulo }}</h1>
+  <p class="apoio">{{ r.capa_apoio }}</p>
+  <div class="regua anima cresce-x"></div>
+  <div class="palco"><span class="seta anima desliza">→</span></div>
+  {{ rodape(1) }}
+</section>
+
+<section class="cena" data-duracao="{{ duracoes[1] }}">
+  <p class="rotulo">O fato</p>
+  <h2 class="titulo">{{ r.fato_titulo }}</h2>
+  <div class="regua anima cresce-x"></div>
+  <div class="palco">
+    <div class="item">
+      <span class="barra anima cresce-y"></span>
+      <p class="texto">{{ r.fato_texto }}</p>
+    </div>
+    <p class="fonte anima pisca" style="--ordem: 1">Fonte: {{ r.veiculo }}</p>
+  </div>
+  {{ rodape(2) }}
+</section>
+
+<section class="cena" data-duracao="{{ duracoes[2] }}">
+  <p class="rotulo">Por que importa</p>
+  <h2 class="titulo">{{ r.contexto_titulo }}</h2>
+  <div class="regua anima cresce-x"></div>
+  <div class="palco">
+    <div class="item">
+      <span class="barra anima cresce-y"></span>
+      <p class="texto">{{ r.contexto_texto }}</p>
+    </div>
+  </div>
+  {{ rodape(3) }}
+</section>
+
+<section class="cena" data-duracao="{{ duracoes[3] }}">
+  <p class="rotulo">O que muda para a sua empresa</p>
+  <h2 class="titulo">{{ r.impacto_titulo }}</h2>
+  <div class="palco">
+    {% for termo, texto in r.impacto_itens %}
+    <div class="item">
+      <span class="barra anima cresce-y" style="--ordem: {{ loop.index0 }}"></span>
+      <div><h3>{{ termo }}</h3><p>{{ texto }}</p></div>
+    </div>
+    {% endfor %}
+  </div>
+  {{ rodape(4) }}
+</section>
+
+<section class="cena" data-duracao="{{ duracoes[4] }}">
+  <p class="rotulo">O que fazer</p>
+  <h2 class="titulo">{{ r.fazer_titulo }}</h2>
+  <div class="regua anima cresce-x"></div>
+  <div class="palco">
+    {% for passo in r.fazer_passos %}
+    {% if not loop.first %}<span class="elo anima cresce-y" style="--ordem: {{ loop.index0 }}"></span>{% endif %}
+    <div class="item passo">
+      <span class="numero anima pulsa" style="--ordem: {{ loop.index0 }}">{{ loop.index }}</span>
+      <p>{{ passo }}</p>
+    </div>
+    {% endfor %}
+  </div>
+  {{ rodape(5) }}
+</section>
+
+<section class="cena final" data-duracao="{{ duracoes[5] }}">
+  <div class="palco">
+    <span class="botao anima brilha"><span>{{ r.chamada }}</span><span class="anima desliza">→</span></span>
+  </div>
+  {{ rodape(6) }}
+</section>
+{% endblock %}

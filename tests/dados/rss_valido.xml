@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Veículo de teste</title>
+    <item>
+      <title>Primeira notícia</title>
+      <link>https://v/primeira</link>
+      <description>Resumo da primeira.</description>
+      <pubDate>Fri, 20 Nov 2026 10:00:00 -0300</pubDate>
+    </item>
+    <item>
+      <title>Segunda notícia</title>
+      <link>https://v/segunda</link>
+      <description>Resumo da segunda.</description>
+      <pubDate>Fri, 20 Nov 2026 09:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Terceira sem fuso</title>
+      <link>https://v/terceira</link>
+      <description>Resumo da terceira.</description>
+      <pubDate>2026-11-20T08:00:00</pubDate>
+    </item>
+  </channel>
+</rss>

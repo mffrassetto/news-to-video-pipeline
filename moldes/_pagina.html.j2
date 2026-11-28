@@ -1,0 +1,15 @@
+<!doctype html>
+{#- Esqueleto comum a video, resumo e capa: cabeçalho e estilo compartilhado.
+    Consome: _estilo.css.j2. Expõe os blocos titulo, classe e corpo. -#}
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>{% block titulo %}{% endblock %}</title>
+<style>
+{% include "_estilo.css.j2" %}
+</style>
+</head>
+<body class="{% block classe %}vertical{% endblock %}">
+{% block corpo %}{% endblock %}
+</body>
+</html>

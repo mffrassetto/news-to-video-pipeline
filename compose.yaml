@@ -1,0 +1,49 @@
+# Sobe a rotina diária de vídeos como um serviço, num contêiner só, sem porta publicada.
+# Consome o Dockerfile desta pasta, o .env (chaves), trilhas/ e termos-proibidos.txt (da dona, só leitura).
+# Expõe o contêiner mff-rotina-videos, o volume `dados` (registro, vídeos do dia, cache da fala) e a rede própria.
+# Uso: `docker compose up -d --build`, com .env, trilhas/ e termos-proibidos.txt já criados (README, "No servidor").
+name: mff-rotina-videos
+services:
+  rotina:
+    container_name: mff-rotina-videos
+    # Nome fixo da imagem: o README roda a suíte com `docker run` nela.
+    image: mff-rotina-videos:latest
+    build: .
+    command: ["python", "-m", "rotina", "servir"]
+    env_file: .env
+    # `environment` vence o `env_file`: o .env traz CHROME_PATH vazio (o do macOS), que apagaria o da imagem.
+    # Por isso o CHROME_PATH e o PASTA_DADOS da imagem são repetidos aqui, de propósito (um valor vazio no .env os
+    # apagaria).
+    environment:
+      TZ: America/Sao_Paulo
+      PASTA_DADOS: /dados
+      CHROME_PATH: /usr/bin/chromium
+      # Sem --no-sandbox o Chrome não abre no contêiner; sem --disable-dev-shm-usage o /dev/shm de 64 MB estoura.
+      CHROME_ARGS: "--no-sandbox --disable-dev-shm-usage"
+      # Ensaio: nada vai ao ar. Trocar para 0 é decisão da dona, depois do ensaio de três dias (README).
+      ENSAIO: "1"
+    volumes:
+      - dados:/dados
+      - ./trilhas:/app/trilhas:ro
+      - ./termos-proibidos.txt:/app/termos-proibidos.txt:ro
+    networks:
+      - rotina
+    mem_limit: 2g
+    cpus: 2
+    restart: unless-stopped
+    # O Chrome deixa processos órfãos: o init os recolhe.
+    init: true
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "5"
+
+volumes:
+  dados:
+    name: mff-rotina-videos-dados
+
+# Rede só do projeto: o contêiner não entra na rede de nenhum outro e só precisa de saída para a internet.
+networks:
+  rotina:
+    name: mff-rotina-videos

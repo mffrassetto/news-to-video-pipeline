@@ -1,0 +1,12 @@
+{
+  "name": "rotina-videos",
+  "private": true,
+  "type": "module",
+  "description": "Captura de quadros do vídeo com Chrome headless (captura.mjs).",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "dependencies": {
+    "puppeteer-core": "25.18.1"
+  }
+}

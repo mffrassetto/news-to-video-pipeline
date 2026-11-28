@@ -1,0 +1,4 @@
+{#- Rodapé de toda tela: marca e contador "0N / 06". Na capa (n = 0) só a marca. -#}
+{%- macro rodape(n, total=6) -%}
+<footer class="rodape"><span class="marca">mffwebagency</span>{% if n %}<span class="conta">{{ '%02d' % n }} / {{ '%02d' % total }}</span>{% endif %}</footer>
+{%- endmacro -%}

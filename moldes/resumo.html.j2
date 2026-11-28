@@ -1,0 +1,37 @@
+{#- Vídeo do resumo de domingo: capa, quatro notícias e chamada para o link na bio.
+    Consome: um Resumo (r), a lista de durações (duracoes) e o texto da última tela (chamada).
+    Expõe seis <section class="cena" data-duracao>, lidas por captura.mjs. -#}
+{% extends "_pagina.html.j2" %}
+{% from "_rodape.html.j2" import rodape %}
+{% block titulo %}{{ r.capa_titulo }}{% endblock %}
+{% block corpo %}
+<section class="cena" data-duracao="{{ duracoes[0] }}">
+  <p class="rotulo">Resumo da semana</p>
+  <h1 class="titulo">{{ r.capa_titulo }}</h1>
+  <div class="regua anima cresce-x"></div>
+  <div class="palco"><span class="seta anima desliza">→</span></div>
+  {{ rodape(1) }}
+</section>
+
+{% for veiculo, titulo in r.itens %}
+<section class="cena" data-duracao="{{ duracoes[loop.index] }}">
+  <p class="rotulo">Notícia {{ loop.index }} de {{ r.itens | length }}</p>
+  <h2 class="titulo">{{ titulo }}</h2>
+  <div class="regua anima cresce-x"></div>
+  <div class="palco">
+    <div class="item">
+      <span class="barra anima cresce-y"></span>
+      <span class="fonte anima pisca">Fonte: {{ veiculo }}</span>
+    </div>
+  </div>
+  {{ rodape(loop.index + 1) }}
+</section>
+{% endfor %}
+
+<section class="cena final" data-duracao="{{ duracoes[5] }}">
+  <div class="palco">
+    <span class="botao anima brilha"><span>{{ chamada }}</span><span class="anima desliza">→</span></span>
+  </div>
+  {{ rodape(6) }}
+</section>
+{% endblock %}

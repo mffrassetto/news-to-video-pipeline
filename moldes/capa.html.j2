@@ -1,0 +1,14 @@
+{#- Capa 16:9 (1200x675) do vídeo: rótulo laranja, título grande e a marca no rodapé.
+    Consome: titulo e rotulo. Expõe uma página única, sem cenas, fotografada por captura.mjs --imagem. -#}
+{% extends "_pagina.html.j2" %}
+{% from "_rodape.html.j2" import rodape %}
+{% block titulo %}{{ titulo }}{% endblock %}
+{% block classe %}capa{% endblock %}
+{% block corpo %}
+<div class="palco">
+  <p class="rotulo">{{ rotulo }}</p>
+  <h1 class="titulo">{{ titulo }}</h1>
+  <div class="regua"></div>
+</div>
+{{ rodape(0) }}
+{% endblock %}

@@ -1,0 +1,36 @@
+# O que nunca entra no repositório: segredo, material licenciado da dona, o que a rotina grava e ambiente local.
+# Padrões de pasta ancorados na raiz (/dados/, /data/, /output/) de propósito: tests/dados/ é versionado.
+
+# Segredos e sessões
+.env
+.env.*
+!.env.example
+*cookies*.txt
+*.session
+
+# Material da dona: lista de termos e trilhas com licença vinculada à conta dela
+termos-proibidos.txt
+trilhas/
+
+# O que a rotina grava
+/dados/
+/data/
+/output/
+amostras/
+*.db
+
+# Mídia gerada
+*.mp4
+*.mp3
+*.wav
+
+# Ambientes e caches
+.venv/
+venv/
+node_modules/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Sistema
+.DS_Store

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Veículo Atom de teste</title>
+  <entry>
+    <title>Entrada um</title>
+    <link rel="alternate" href="https://v/atom-um"/>
+    <summary>Resumo um.</summary>
+    <published>2026-11-20T12:00:00Z</published>
+  </entry>
+  <entry>
+    <title>Entrada dois</title>
+    <link href="https://v/atom-dois"/>
+    <content type="html">Conteúdo dois.</content>
+    <updated>2026-11-20T11:00:00-03:00</updated>
+  </entry>
+</feed>

@@ -1,0 +1,23 @@
+# Fora do contexto de construção da imagem: segredo, material da dona, ambiente local e o que a rotina grava.
+# Consome nada; protege o `COPY` do Dockerfile (que já copia arquivo por arquivo) contra descuido futuro.
+# Expõe a lista do que não pode estar na imagem.
+.env
+.env.*
+amostras/
+trilhas/
+termos-proibidos.txt
+NOTAS-VERIFICACAO.md
+tests/
+pytest.ini
+.venv/
+node_modules/
+dados/
+*.db
+__pycache__/
+.pytest_cache/
+.git
+.gitignore
+Dockerfile
+compose.yaml
+.dockerignore
+*.md

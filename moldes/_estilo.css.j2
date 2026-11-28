@@ -1,0 +1,205 @@
+/* Estilo compartilhado pelos moldes de vídeo e de capa.
+   Origem: assets/videos/fontes/sistemas-que-nao-conversam/video.html (aprovado em 17/11).
+   Consome: fontes/space-grotesk-var.woff2. Expõe as classes usadas por video, resumo e capa. */
+@font-face {
+  font-family: 'Space Grotesk';
+  src: url('fontes/space-grotesk-var.woff2') format('woff2');
+  font-weight: 300 700;
+}
+
+:root {
+  /* Cores do design system do site. */
+  --bg: #15181A;
+  --ink: #E6E9E8;
+  --muted: #8A9290;
+  --accent: #E8622A;
+  --accent-ink: #15181A;
+
+  /* Área segura: a interface do app cobre topo, base e lateral direita. O topo
+     também deixa folga para o recorte central da grade do perfil, que usa o
+     quadro 0 como capa. captura.mjs lê estas medidas do padding da cena. */
+  --seguro-topo: 340px;
+  --seguro-base: 430px;
+  --seguro-esq: 72px;
+  --seguro-dir: 150px;
+
+  /* Meio ciclo do ping-pong. O ciclo completo (ida e volta) é o dobro: 1,6 s. */
+  --meio: 0.8s;
+  --atraso: 0.2s;
+
+  --t-rotulo: 30px;
+  --t-titulo: 84px;
+  --t-apoio: 40px;
+  --t-texto: 44px;
+  --t-fonte: 34px;
+  /* Passos com até 60 caracteres: 38px mantém os três em duas linhas no pior caso (tela 5). */
+  --t-passo: 38px;
+  --raio: 20px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+}
+body.vertical { width: 1080px; height: 1920px; }
+body.capa {
+  width: 1200px;
+  height: 675px;
+  padding: 64px 72px;
+  display: flex;
+  flex-direction: column;
+}
+
+.cena {
+  display: none;
+  position: absolute;
+  inset: 0;
+  padding: var(--seguro-topo) var(--seguro-dir) var(--seguro-base) var(--seguro-esq);
+  flex-direction: column;
+}
+.cena.ativa { display: flex; }
+
+.rotulo {
+  font-size: var(--t-rotulo);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 28px;
+}
+.titulo {
+  font-size: var(--t-titulo);
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+}
+.apoio {
+  font-size: var(--t-apoio);
+  line-height: 1.3;
+  color: var(--muted);
+  margin-top: 28px;
+}
+.texto { font-size: var(--t-texto); line-height: 1.35; }
+.fonte {
+  font-size: var(--t-fonte);
+  color: var(--ink);
+  margin-top: 28px;
+}
+/* Dentro de um item, quem alinha com a barra é o gap do item, não a margem. */
+.item .fonte { margin-top: 0; }
+.palco {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.regua {
+  width: 160px;
+  height: 8px;
+  margin-top: 36px;
+  background: var(--accent);
+  border-radius: 4px;
+}
+
+.rodape {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+.marca {
+  font-size: 32px;
+  font-weight: 700;
+  padding-bottom: 14px;
+  border-bottom: 5px solid var(--accent);
+}
+.conta { font-size: 28px; color: var(--muted); }
+
+/* Animações: ida e volta, começando pelo estado final ("to"), que é o desenho
+   completo. Assim o primeiro quadro de cada cena mostra tudo, e a capa do vídeo
+   gerada pela rede social a partir do quadro 0 não sai com elemento apagado. */
+.anima {
+  animation-duration: var(--meio);
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-direction: alternate-reverse;
+  animation-delay: calc(var(--ordem, 0) * var(--atraso));
+}
+@keyframes pisca { from { opacity: 0.3; } to { opacity: 1; } }
+@keyframes pulsa { from { transform: scale(0.7); } to { transform: scale(1); } }
+@keyframes cresce-x { from { transform: scaleX(0.25); } to { transform: scaleX(1); } }
+@keyframes cresce-y { from { transform: scaleY(0.2); } to { transform: scaleY(1); } }
+@keyframes desliza { from { transform: translateX(16px); } to { transform: translateX(0); } }
+@keyframes brilha {
+  from { box-shadow: 0 0 0 26px rgba(232, 98, 42, 0.35); }
+  to { box-shadow: 0 0 0 0 rgba(232, 98, 42, 0); }
+}
+.pisca { animation-name: pisca; }
+.pulsa { animation-name: pulsa; }
+.cresce-x { animation-name: cresce-x; transform-origin: left center; }
+.cresce-y { animation-name: cresce-y; transform-origin: center top; }
+.desliza { animation-name: desliza; }
+.brilha { animation-name: brilha; }
+
+/* Itens com marcador à esquerda: fato, contexto, impacto, passos e notícias. */
+.item { display: flex; gap: 32px; padding: 26px 0; }
+.item h3 { font-size: 56px; font-weight: 700; line-height: 1.1; }
+.item p { font-size: 34px; line-height: 1.3; color: var(--muted); margin-top: 8px; }
+.barra {
+  flex: none;
+  width: 12px;
+  background: var(--accent);
+  border-radius: 6px;
+}
+.numero {
+  flex: none;
+  width: 96px;
+  height: 96px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 46px;
+  font-weight: 700;
+  color: var(--accent);
+  border: 4px solid var(--accent);
+  border-radius: 50%;
+}
+.passo { align-items: center; }
+.passo p { font-size: var(--t-passo); color: var(--ink); margin-top: 0; }
+.elo {
+  width: 6px;
+  height: 44px;
+  margin: -14px 0 -14px 45px;
+  background: var(--accent);
+  border-radius: 3px;
+}
+
+.seta {
+  font-size: 56px;
+  font-weight: 700;
+  color: var(--accent);
+  margin-top: 40px;
+}
+
+/* Chamada final, centralizada. */
+.final { align-items: center; text-align: center; }
+.final .palco { align-items: center; }
+.final .rodape { align-self: stretch; }
+.botao {
+  display: inline-flex;
+  align-items: center;
+  gap: 22px;
+  max-width: 100%;
+  padding: 34px 56px;
+  font-size: 44px;
+  font-weight: 700;
+  color: var(--accent-ink);
+  background: var(--accent);
+  border-radius: var(--raio);
+}
+
+/* Capa 16:9: título maior que o do vídeo; a marca fica no rodapé. */
+.capa .titulo { font-size: 80px; }
